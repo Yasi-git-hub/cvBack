@@ -31,6 +31,7 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
+    'multi_captcha_admin',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -38,7 +39,10 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'website.apps.WebsiteConfig',
-    'post'
+    'captcha',
+    'post',
+    'taggit',
+    'django_summernote',
 ]
 
 MIDDLEWARE = [
@@ -52,6 +56,13 @@ MIDDLEWARE = [
 ]
 
 ROOT_URLCONF = 'cvsite.urls'
+
+X_FRAME_OPTION='SAMEORIGIN'
+SUMMERNOTE_THEME='bs4'
+
+MULTI_CAPTCHA_ADMIN = {
+    "engine": "simple-captcha",
+}
 
 TEMPLATES = [
     {
@@ -128,3 +139,6 @@ STATIC_ROOT = BASE_DIR / 'static'
 
 MEDIA_URL = 'media/'
 MEDIA_ROOT = BASE_DIR / 'media'
+
+X_FRAME_OPTION='SAMEORIGIN'
+SUMMERNOTE_THEME='bs4'

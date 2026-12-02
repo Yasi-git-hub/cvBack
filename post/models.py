@@ -1,5 +1,6 @@
 from django.db import models
 from django.contrib.auth.models import User
+from taggit.managers import TaggableManager
 
 # Create your models here.
 
@@ -15,6 +16,7 @@ class Post(models.Model):
     title=models.CharField()
     content=models.TextField()
     category=models.ManyToManyField(Category)
+    tags = TaggableManager(blank=True)
     counted_views=models.IntegerField(default=0)
     status=models.BooleanField(default=True)
     created_date=models.DateTimeField(auto_now_add=True)

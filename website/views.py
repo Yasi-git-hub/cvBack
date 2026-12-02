@@ -10,10 +10,11 @@ from django.contrib import messages
 
 def index_view(request):
     posts = Post.objects.filter(status=1)
-
+    form = ContactForm()
     context = {
         'title1': 'how to become a backend developer',
-        'posts': posts}
+        'posts': posts,
+        'form': form}
 
     return render(request, 'index.html', context)
 
@@ -21,15 +22,30 @@ def index_view(request):
 def about_view(request):
     return render(request, 'about.html')
 
-
 def contacts_view(request):
-    if request.method =='POST':
-        form=ContactForm(request.POST)
+    if request.method == 'POST':
+        form = ContactForm(request.POST)
+
         if form.is_valid():
             form.save()
-            messages.success(request, 'Your message was sent successfully!')
-        return redirect('/')
+            messages.success(
+                request,
+                'Your message was sent successfully!'
+            )
+            return redirect('/')
+
+        # error massage
+        return render(request, 'index.html', {'form': form})
 
     return redirect('/')
+# def contacts_view(request):
+#     if request.method =='POST':
+#         form=ContactForm(request.POST)
+#         if form.is_valid():
+#             form.save()
+#             messages.success(request, 'Your message was sent successfully!')
+#         return redirect('/')
+
+#     return redirect('/')
 
 # render(request,'index.html',{'form':form})
