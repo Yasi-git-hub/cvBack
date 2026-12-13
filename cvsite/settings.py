@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     'post',
     'taggit',
     'django_summernote',
+    'accounts'
 ]
 
 MIDDLEWARE = [
